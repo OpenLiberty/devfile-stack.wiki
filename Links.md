@@ -4,4 +4,4 @@
 * [Initial odo design](https://docs.google.com/document/d/16OUCIvuoTPuJfqS32RLNDgJS1ZJ-sY3NDR9ZMP6wQH4)
 
 ### KEY PAST ISSUES
-* [Implement container endpoints](https://github.com/openshift/odo/issues/3515)
+* Implement container endpoints: https://github.com/openshift/odo/issues/3515
