@@ -7,3 +7,7 @@
 
 ### KEY PAST ISSUES
 * Implement container endpoints: https://github.com/openshift/odo/issues/3515
+
+### KEY OPEN ISSUES/PRS
+* deploy:  https://github.com/openshift/odo/pull/3478/files
+* writing devfile on `odo url create` with existing endpoint: https://github.com/openshift/odo/issues/3923
