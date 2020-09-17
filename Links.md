@@ -8,3 +8,10 @@
 ### KEY PAST ISSUES
 * Implement container endpoints: https://github.com/openshift/odo/issues/3515
 
+### KEY OPEN ISSUES/PRS
+* odo devfile rewrite loses unknown props:https://github.com/openshift/odo/issues/3968
+* writing devfile on `odo url create` with existing endpoint: https://github.com/openshift/odo/issues/3923
+
+* `odo link` broken:  https://github.com/openshift/odo/issues/3973
+* sparseCheckout broken:  https://github.com/openshift/odo/issues/3933
+* deploy:  https://github.com/openshift/odo/pull/3478/files
