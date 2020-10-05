@@ -21,3 +21,7 @@ _If this ends up being too loose, we could modify this so that we only check in 
 
 
 # CONSUMING ARTIFACTS
+
+1. Devfile - `git checkout devfile-<x.y.z>` (devfile version)
+2. Image   - `git checkout image-<x.y.z>` (openliberty/application-stack image version)
+3. Default Starter - `git checkout default-x.y.z  (in https://github.com/OpenLiberty/application-stack-starters)
