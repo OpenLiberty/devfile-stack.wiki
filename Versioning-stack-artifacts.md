@@ -34,7 +34,10 @@ _If this ends up being too loose, we could modify this so that we only check in 
 
 1. Devfile - `git checkout devfile-<x.y.z>` (devfile version)
 2. Image   - `git checkout image-<x.y.z>` (openliberty/application-stack image version)
-3. Default Starter - `git checkout default-x.y.z  (in https://github.com/OpenLiberty/application-stack-starters)
+3. Default Starter - `git checkout default-x.y.z`  (in https://github.com/OpenLiberty/application-stack-starters)
 
-# TEST
+# 4Q versions
+1. Devfile - 0.3.0
+2. OL image - 0.2.0 or 0.3.0
+3. app stack starters - 0.2.0 or 0.3.0
 
