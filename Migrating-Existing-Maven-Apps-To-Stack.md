@@ -31,6 +31,7 @@
 * plugin version properties
 * ports (if used) 
 * Java compiler configuration
+3. If you are planning on using the Cloud Pak for Applications pipelines, you also need to remove **.appsody-config.yaml**. 
 
 ### Example migration from appsody
 
