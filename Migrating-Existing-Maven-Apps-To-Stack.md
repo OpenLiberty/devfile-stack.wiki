@@ -6,6 +6,7 @@
 
 ## General Tips
 * Upgrade to a recent (v3.x) liberty-maven-plugin version, e.g. `io.openliberty.tools:liberty-maven-plugin:3.3-M4`
+  * Note if you are migrating from an older, 2.x version of liberty-maven-plugin (the net.wasdev.wlp.maven.plugins:liberty-maven-plugin:2.x plugin) , you may want to review [these notes](https://github.com/OpenLiberty/ci.maven/releases/tag/liberty-maven-3.0/) to understand differences between the 2.x and the 3.x plugin versions.
 * The idea is that the Devfile establishes the Open Liberty version installed rather than the POM.  This will work for simple cases but there are probably more unique, custom cases where the POM is written in a way that the override in the Devfile creates a conflict.
 
 ## Advanced/Custom Tips
