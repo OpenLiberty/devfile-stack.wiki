@@ -8,18 +8,18 @@ The default starter provides a `pom.xml` file that enables Liberty features that
 
 #### Health
 
-The `mpHealth` feature allows services to report their readiness and liveness status - UP if it is ready or alive and DOWN if it is not ready/alive. It publishes two corresponding endpoints to communicate the status of liveness and readiness. A service orchestrator can then use the health statuses to make decisions.
+The `mpHealth` feature allows services to report their readiness and liveness status - `UP` if it is ready or alive and `DOWN` if it is not ready/alive. It publishes two corresponding endpoints to communicate the status of liveness and readiness. A service orchestrator can then use the health statuses to make decisions.
 
-Liveness endpoint: http://localhost:9080/health/live
-Readiness endpoint: http://localhost:9080/health/ready
+Liveness endpoint: http://<host>:<port>/health/live
+Readiness endpoint: http://<host>:<port>/health/ready
 
 #### Metrics
 
 The `mpMetrics` feature enables MicroProfile Metrics support in Open Liberty. You can monitor metrics to determine the performance and health of a service. You can also use them to pinpoint issues, collect data for capacity planning, or to decide when to scale a service to run with more or fewer resources.
 
-Metrics endpoint: http://localhost:9080/metrics
+Metrics endpoint: http://<host>:<port>/metrics
 
-> Note: This feature requires SSL and the configuration has been provided for you. However, a [secure route](https://github.com/OpenLiberty/application-stack/wiki/Creating-a-Secure-URL-for-Innerloop-Development) will need to be created in order to access the /metrics endpoint.
+> Note: This feature requires SSL, configured for you, plus some [extra configuration](https://github.com/OpenLiberty/application-stack/wiki/Creating-a-Secure-URL-for-Innerloop-Development) in order to access the /metrics endpoint from an external client.
 
 ##### Metrics Password
 
@@ -33,7 +33,9 @@ To get the generated password for your project, you can exec in the container vi
 
     keystore_password=2r1aquTO3VVUVON7kCDdzno
 
-So in this example the password value would be: `2r1aquTO3VVUVON7kCDdzno`
+So in this example the password value would be: `2r1aquTO3VVUVON7kCDdzno`.  You can now access the metrics endpoint from within the container via:
+
+    odo exec -- curl https://localhost:9443/metrics -u admin:2r1aquTO3VVUVON7kCDdzno --insecure
 
 
 #### Junit 5
@@ -92,7 +94,7 @@ The default template uses JUnit 5. You may be used to JUnit 4, but here are some
 
     - Readiness endpoint: http://`<odo url>`/health/ready
     - Liveness endpoint: http://`<odo url>>`/health/live
-    - Metrics endpoint: http://`<odo url>`/metrics (login as `admin` user with password obtained as mentioned [here](#Metrics-Password).
+    - Metrics endpoint: http://`<odo url>`/metrics (To use this endpoint you need some [extra configuration](https://github.com/OpenLiberty/application-stack/wiki/Creating-a-Secure-URL-for-Innerloop-Development) to create a "secure route".  Then login as `admin` user with password obtained as mentioned [here](#Metrics-Password).
 
 To see source code changes reflected in the running application you can re-issue the `odo push` command after any edit session is complete and saved. Source code changes will be reflected in the running container within a few seconds. Alternatively, you can issue `odo watch` once which will monitor for changes in your local project and automatically push changes to your remote cluster.
 
