@@ -1,4 +1,4 @@
-The application-stack-intro app is a more complete JAX-RS sample app. It includes a basic REST API, integration tests, and the full MicrProfile suite. 
+The application-stack-intro app is a simple but complete JAX-RS sample app. It includes a basic REST API, integration tests, and the MicroProfile Config, Health, and Metrics features.
 
 ### Getting Started
 
