@@ -1,9 +1,9 @@
 ## Simple Case
 
-git clone <...existing repo>
-odo create java-openliberty my-component
-odo push
-odo log -f # wait for tests to run
+1. git clone <...existing repo>
+1. odo create java-openliberty my-component
+1. odo push
+1. odo log -f # wait for tests to run
 
 ## General Migration Tips
 * Upgrade to a recent (v3.x) liberty-maven-plugin version, e.g. `io.openliberty.tools:liberty-maven-plugin:3.3-M4`
