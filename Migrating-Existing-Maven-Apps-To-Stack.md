@@ -1,32 +1,9 @@
-## Initializing a project from an existing application
+## Simple Case
 
-You can initialize an existing Maven application as a stack project. The following steps show how to do this using the Open Liberty [application-stack-intro sample application](https://github.com/OpenLiberty/application-stack-intro).
-
-1. Clone the application-stack-intro repository
-
-    ```shell
-    git clone git@github.com:OpenLiberty/application-stack-intro.git
-    cd application-stack-intro
-    ```
-
-1. Initialize the project with the java-openliberty stack
-
-    ```shell
-    odo create java-openliberty my-component
-    ```
-
-1. Push the sample application to OpenShift
-
-    ```shell
-    odo push
-    ```
-1. Wait for tests to complete
-
-    ```shell
-    odo log -f
-    ```
-
-For more details on the application-stack-intro application, check out https://github.com/OpenLiberty/application-stack-intro
+git clone <...existing repo>
+odo create java-openliberty my-component
+odo push
+odo log -f # wait for tests to run
 
 ## General Migration Tips
 * Upgrade to a recent (v3.x) liberty-maven-plugin version, e.g. `io.openliberty.tools:liberty-maven-plugin:3.3-M4`
