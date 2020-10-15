@@ -1,4 +1,4 @@
-The Open Liberty stack provides a bare-bones starter application. The intent of [this starter](https://github.com/OpenLiberty/application-stack-starters) is to provide a starting point for developing your app with minimal need to change or delete files. For a more complete sample application, check out the application-stack-intro project. 
+The Open Liberty stack provides a bare-bones starter application. The intent of [this starter](https://github.com/OpenLiberty/application-stack-starters) is to provide a starting point for developing your app with minimal need to change or delete files. For a more complete sample application, check out the [application-stack-intro](https://github.com/OpenLiberty/application-stack-intro) project. 
 
 ## Default starter app
 
