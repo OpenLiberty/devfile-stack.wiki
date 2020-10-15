@@ -30,7 +30,7 @@ This tutorial will show how you can customize your outerloop with a service moni
     ``` 
 
     * The custom Dockerfile adds a quick-start-security.xml file that uses env variables for username and password
-    * The app-deploy.yaml sets these variables using a Secret name `mysecret` (created manually in the namespace) and creates a Service Monitor using the same username and password for authentication to the app's /metrics endpoint.
+    * The app-deploy.yaml sets these variables using a Secret named `mysecret` (created manually in the namespace) and creates a Service Monitor using the same username and password for authentication to the app's /metrics endpoint.
 
 1. Create the Secret in the target namespace with the following template:
 
