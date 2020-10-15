@@ -1,3 +1,5 @@
+### FURTHER READING
+* For a lot more detail on the odo commands, check out:  http://odo.dev
 
 ### DESIGN
 * [odo contributors meetings](https://docs.google.com/document/d/127JAIs5NJze9W5yVOpULgnD-2HXuGZu1x6_LXGd8keY)
