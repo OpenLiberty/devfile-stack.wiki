@@ -12,7 +12,7 @@ This tutorial will show how you can customize your outerloop with a service moni
 1. Clone the application-stack intro project
 
     ```shell
-    git clone https://github.com/OpenLiberty/application-stack-samples.git
+    git clone https://github.com/OpenLiberty/application-stack-intro.git
     cd application-stack-intro
     ```
 
