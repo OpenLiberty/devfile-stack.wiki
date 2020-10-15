@@ -1,10 +1,34 @@
-## Simple Case
-1. git clone <...existing repo>
-2. odo create java-openliberty my-component
-3. odo push
-4. odo log -f     # wait for tests to run
+## Initializing a project from an existing application
 
-## General Tips
+You can initialize an existing Maven application as a stack project. The following steps show how to do this using the Open Liberty [application-stack-intro sample application](https://github.com/OpenLiberty/application-stack-intro).
+
+1. Clone the application-stack-intro repository
+
+    ```shell
+    git clone git@github.com:OpenLiberty/application-stack-intro.git
+    cd application-stack-intro
+    ```
+
+1. Initialize the project with the java-openliberty stack
+
+    ```shell
+    odo create java-openliberty my-component
+    ```
+
+1. Push the sample application to OpenShift
+
+    ```shell
+    odo push
+    ```
+1. Wait for tests to complete
+
+    ```shell
+    odo log -f
+    ```
+
+For more details on the application-stack-intro application, check out https://github.com/OpenLiberty/application-stack-intro
+
+## General Migration Tips
 * Upgrade to a recent (v3.x) liberty-maven-plugin version, e.g. `io.openliberty.tools:liberty-maven-plugin:3.3-M4`
   * Note if you are migrating from an older, 2.x version of liberty-maven-plugin (the net.wasdev.wlp.maven.plugins:liberty-maven-plugin:2.x plugin) , you may want to review [these notes](https://github.com/OpenLiberty/ci.maven/releases/tag/liberty-maven-3.0/) to understand differences between the 2.x and the 3.x plugin versions.
 * The idea is that the Devfile establishes the Open Liberty version installed rather than the POM.  This will work for simple cases but there are probably more unique, custom cases where the POM is written in a way that the override in the Devfile creates a conflict.
