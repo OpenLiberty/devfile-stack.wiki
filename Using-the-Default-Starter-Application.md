@@ -10,14 +10,14 @@ The default starter provides a `pom.xml` file that enables Liberty features that
 
 The `mpHealth` feature allows services to report their readiness and liveness status - `UP` if it is ready or alive and `DOWN` if it is not ready/alive. It publishes two corresponding endpoints to communicate the status of liveness and readiness. A service orchestrator can then use the health statuses to make decisions.
 
-Liveness endpoint: http://<host>:<port>/health/live
-Readiness endpoint: http://<host>:<port>/health/ready
+Liveness endpoint: `http://<host>:<port>/health/live`
+Readiness endpoint: `http://<host>:<port>/health/ready`
 
 #### Metrics
 
 The `mpMetrics` feature enables MicroProfile Metrics support in Open Liberty. You can monitor metrics to determine the performance and health of a service. You can also use them to pinpoint issues, collect data for capacity planning, or to decide when to scale a service to run with more or fewer resources.
 
-Metrics endpoint: http://<host>:<port>/metrics
+Metrics endpoint: `http://<host>:<port>/metrics`
 
 > Note: This feature requires SSL, configured for you, plus some [extra configuration](https://github.com/OpenLiberty/application-stack/wiki/Creating-a-Secure-URL-for-Innerloop-Development) in order to access the /metrics endpoint from an external client.
 
@@ -35,7 +35,7 @@ To get the generated password for your project, you can exec in the container vi
 
 So in this example the password value would be: `2r1aquTO3VVUVON7kCDdzno`.  You can now access the metrics endpoint from within the container via:
 
-    odo exec -- curl https://localhost:9443/metrics -u admin:2r1aquTO3VVUVON7kCDdzno --insecure
+    $ odo exec -- curl https://localhost:9443/metrics -u admin:2r1aquTO3VVUVON7kCDdzno --insecure
 
 
 #### Junit 5
