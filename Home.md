@@ -1,5 +1,3 @@
-Welcome to the application-stack wiki!
-
 ## Creating Stack Projects
 
 * [Using the default starter app](https://github.com/OpenLiberty/application-stack/wiki/Using-the-Default-Starter-Application)
