@@ -20,8 +20,15 @@
 ```
 * Certain goals that might be helpful in a full lifecycle build but you may wish to disable in dev mode.   There are several "skip" parameters in liberty-maven-plugin goals such as `-DskipLibertyPackage`, `-DskipTestServer`.  See [docs](https://github.com/OpenLiberty/ci.maven/tree/master/docs) for more info. 
 
-## General Gotchas
+## Gotchas
 * Make sure to add `/target` to .gitignore (or **.odoignore**) especially if you are using the project outside of odo and containers (using "native" 'mvn').   Otherwise the whole target liberty install will get copied into the container which will dramatically slow things down.
+* Define the Java compiler levels via Maven project properties to avoid issues with the defaults, e.g.:
+```xml
+    <properties>
+        <maven.compiler.target>11</maven.compiler.target>
+        <maven.compiler.source>11</maven.compiler.source>
+    </properties>
+```
 
 ## Docker Build
 * Account for deletion of quick-start-security.xml
