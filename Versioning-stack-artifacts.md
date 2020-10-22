@@ -1,3 +1,16 @@
+# CONSUMING ARTIFACTS
+
+## 4Q20 version tags
+* https://github.com/OpenLiberty/application-stack
+  * stack image: image-0.3.0
+  * devfile: devfile-0.3.0
+  * Outer loop (Dockerfile, deploy yaml):  outer-loop-0.3.0
+* https://github.com/OpenLiberty/application-stack-starters
+  * default-0.3.0
+* https://github.com/OpenLiberty/application-stack-intro
+  * 0.3.0 
+
+
 # PRODUCING ARTIFACTS
 
 ## Update starter
@@ -19,7 +32,6 @@ _If this ends up being too loose, we could modify this so that we only check in 
 * With hot tests
 * with debug, then odo test
 
-
 ## Update image 
 1. Update content
 2. Update devfile version, increment Dockerfile version in devfile
@@ -30,14 +42,8 @@ _If this ends up being too loose, we could modify this so that we only check in 
 1.  Test simple-jaxrs with no devfile
 2.  Test simple-jaxrs with specific version of devfile (but newer image)
 
-# CONSUMING ARTIFACTS
 
-1. Devfile - `git checkout devfile-<x.y.z>` (devfile version)
-2. Image   - `git checkout image-<x.y.z>` (openliberty/application-stack image version)
-3. Default Starter - `git checkout default-x.y.z`  (in https://github.com/OpenLiberty/application-stack-starters)
-
-# 4Q versions
-1. Devfile - 0.3.0
-2. OL image - 0.2.0 or 0.3.0
-3. app stack starters - 0.2.0 or 0.3.0
-
+## Update intro
+1. Consider devfile registry Travis test
+2. Other odo tests?
+3. Consider if it should be merged into 'kctr' branch for CP4A Knowledge Center (try to keep fast-forwarding branch)
