@@ -41,6 +41,10 @@
 * ports (if used) 
 * Java compiler configuration
 3. If you are planning on using the Cloud Pak for Applications pipelines, you also need to remove **.appsody-config.yaml**. 
+4. Absolute Path change - The in-container project home path changes from `/project/user-app` to `projects`.   
+* If you rely on the absolute path of the project home, within the container, you will need to adjust.  
+* E.g. if you use 'maven-dependency-plugin' to copy to somewhere like the server home within the WLP install, you need to change from: `/project/user-app/target/liberty/wlp/usr/servers/defaultServer/...`     to:  `/projects/target/liberty/wlp/usr/servers/defaultServer/...` 
+* **NOTE:**  With the version of liberty-maven-plugin within the stack, you can use the copyDependencies plugin configuration (see [here](https://github.com/OpenLiberty/ci.maven/blob/master/docs/deploy.md)), for a convenient way to copy dependencies to a Liberty install.  (See example below).
 
 ### Example migration from appsody
 
@@ -70,6 +74,23 @@ A project initialized via `appsody init java-openliberty` might need to be migra
         <maven.compiler.source>1.8</maven.compiler.source>
         <maven.compiler.target>1.8</maven.compiler.target>
     </properties>
+
+    <plugin>
+        <groupId>io.openliberty.tools</groupId>
+        <artifactId>liberty-maven-plugin</artifactId>
+        <configuration>
+            <stripVersion>true</stripVersion>
+            <serverStartTimeout>120</serverStartTimeout>
+            <copyDependencies>
+                <stripVersion>true</stripVersion>
+                <!-- /projects/wlp/usr/servers/defaultServer/resources/sqljars -->
+                <location>resources/sqljars</location>
+                <dependency>
+                    <groupId>com.microsoft.sqlserver</groupId>
+                    <artifactId>mssql-jdbc</artifactId>
+                </dependency>
+            </copyDependencies>
+    </plugin>
 ```
 
    
