@@ -44,7 +44,7 @@
 4. Absolute Path change - The in-container project home path changes from `/project/user-app` to `projects`.   
 * If you rely on the absolute path of the project home, within the container, you will need to adjust.  
 * E.g. if you use 'maven-dependency-plugin' to copy to somewhere like the server home within the WLP install, you need to change from: `/project/user-app/target/liberty/wlp/usr/servers/defaultServer/...`     to:  `/projects/target/liberty/wlp/usr/servers/defaultServer/...` 
-* **NOTE:**  With the version of liberty-maven-plugin within the stack, you can use the copyDependencies plugin configuration (see [here](https://github.com/OpenLiberty/ci.maven/blob/master/docs/deploy.md)), for a convenient way to copy dependencies to a Liberty install.  (See example below).
+* **NOTE:**  With version **3.3-M4** of liberty-maven-plugin, (the version within the stack), you can use the copyDependencies plugin configuration (see [here](https://github.com/OpenLiberty/ci.maven/blob/master/docs/deploy.md)), for a convenient way to copy dependencies to a Liberty install.  If you are using your own, earlier version of liberty-maven-plugin you may want to remove the version from you pom.xml to pick up the one from the stack image.  (See example below).
 
 ### Example migration from appsody
 
