@@ -22,6 +22,7 @@
 
 ## Gotchas
 * Make sure to add `/target` to .gitignore (or **.odoignore**) especially if you are using the project outside of odo and containers (using "native" 'mvn').   Otherwise the whole target liberty install will get copied into the container which will dramatically slow things down.
+* Use relative paths (not absolute paths) in both the Maven pom.xml and the Liberty server config. Since the stack builds and runs your application inside containers, the project root is subject to change. 
 * Define the Java compiler levels via Maven project properties to avoid issues with the defaults, e.g.:
 ```xml
     <properties>
