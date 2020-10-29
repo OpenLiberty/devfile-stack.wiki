@@ -42,10 +42,8 @@
 * ports (if used) 
 * Java compiler configuration
 3. If you are planning on using the Cloud Pak for Applications pipelines, you also need to remove **.appsody-config.yaml**. 
-4. Absolute Path change - The in-container project home path changes from `/project/user-app` to `projects`.   
-* If you rely on the absolute path of the project home, within the container, you will need to adjust.  
-* E.g. if you use 'maven-dependency-plugin' to copy to somewhere like the server home within the WLP install, you need to change from: `/project/user-app/target/liberty/wlp/usr/servers/defaultServer/...`     to:  `/projects/target/liberty/wlp/usr/servers/defaultServer/...` 
-* **NOTE:**  With version **3.3-M4** of liberty-maven-plugin, (the version within the stack), you can use the copyDependencies plugin configuration (see [here](https://github.com/OpenLiberty/ci.maven/blob/master/docs/deploy.md)), for a convenient way to copy dependencies to a Liberty install.  If you are using your own, earlier version of liberty-maven-plugin you may want to remove the version from you pom.xml to pick up the one from the stack image.  (See example below).
+4. Don't use absolute paths in pom.xml, server config (server.xml):
+In appsody, there was a consistent absolute path for the project home: `/project/user-app` which could be used in both `appsody run` and also in `appsody build` (pipeline build/deploy).   With odo/devfiles, the development container (used in `odo push`) uses the project root: `/projects`, by default, and does not typically match the absolute path of the stack build.   Since this is a Maven project, it is best to not rely on an absolute path anyway, and you are required to change to use relative paths.
 
 ### Example migration from appsody
 
@@ -76,6 +74,11 @@ A project initialized via `appsody init java-openliberty` might need to be migra
         <maven.compiler.target>1.8</maven.compiler.target>
     </properties>
 
+
+```
+
+<!-- 
+Add copyDependencies doc later
     <plugin>
         <groupId>io.openliberty.tools</groupId>
         <artifactId>liberty-maven-plugin</artifactId>
@@ -84,7 +87,7 @@ A project initialized via `appsody init java-openliberty` might need to be migra
             <serverStartTimeout>120</serverStartTimeout>
             <copyDependencies>
                 <stripVersion>true</stripVersion>
-                <!-- /projects/wlp/usr/servers/defaultServer/resources/sqljars -->
+
                 <location>resources/sqljars</location>
                 <dependency>
                     <groupId>com.microsoft.sqlserver</groupId>
@@ -92,6 +95,4 @@ A project initialized via `appsody init java-openliberty` might need to be migra
                 </dependency>
             </copyDependencies>
     </plugin>
-```
-
-   
+-->
