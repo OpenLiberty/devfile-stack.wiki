@@ -38,9 +38,9 @@
 ## Migrating from appsody java-openliberty stack
 1. remove parent POM
 2. add project properties defined in parent into application POM properties directly, e.g.:
-* plugin version properties
-* ports (if used) 
-* Java compiler configuration
+    * plugin version properties
+    * ports (if used) 
+    * Java compiler configuration
 3. If you are planning on using the Cloud Pak for Applications pipelines, you also need to remove **.appsody-config.yaml**. 
 4. Don't use absolute paths in pom.xml, server config (server.xml):
 In appsody, there was a consistent absolute path for the project home: `/project/user-app` which could be used in both `appsody run` and also in `appsody build` (pipeline build/deploy).   With odo/devfiles, the development container (used in `odo push`) uses the project root: `/projects`, by default, and does not typically match the absolute path of the stack build.   Since this is a Maven project, it is best to not rely on an absolute path anyway, and you are required to change to use relative paths.
