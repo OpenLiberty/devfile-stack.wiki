@@ -1,6 +1,6 @@
 ## Creating Stack Projects
 
-* [Using the default starter app](https://github.com/OpenLiberty/application-stack/wiki/Using-the-Default-Starter-Application)
+* [Using the default starter](https://github.com/OpenLiberty/application-stack/wiki/Using-the-Default-Starter)
 * [Using the stack intro app](https://github.com/OpenLiberty/application-stack/wiki/Using-the-Stack-Intro-Application)
 * [Migrating existing maven apps](https://github.com/OpenLiberty/application-stack/wiki/Migrating-Existing-Maven-Apps-To-Stack)
 
