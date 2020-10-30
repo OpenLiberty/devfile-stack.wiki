@@ -2,7 +2,7 @@ The Open Liberty stack provides a bare-bones starter application. The intent of 
 
 For a lot more detail on the odo commands, check out:  http://odo.dev
 
-## Default starter app
+## Default starter 
 
 The default starter provides a `pom.xml` file that enables Liberty features that support [Eclipse MicroProfile 3.3](https://openliberty.io/docs/ref/feature/#microProfile-3.3.html). Specifically, this template includes:
 
