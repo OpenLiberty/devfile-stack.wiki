@@ -1,5 +1,3 @@
-# Open Liberty Stack Customization and Application Deployment.
-
 This sample shows how to customize the default Open Liberty Stack to meet your Java and/or Open Liberty version requirements.
 
 
