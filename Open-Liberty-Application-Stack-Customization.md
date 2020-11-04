@@ -100,15 +100,17 @@ git commit -m 'Customized OL Stack using Java 14 with OpenJ9 and OpenLiberty 20.
 git push
 ```
 
+### Deploy Your Application
+
 A customized Open Liberty application stack sample branch can be found [here](https://github.com/mezarin/application-stack/tree/customizedStack).
 
-7. Login to your Kubernetes cluster.
+1. Login to your Kubernetes cluster.
 
 ```
 oc login https://<your_cluster_hostname> -u <username> -p <password>
 ```
 
-8. Deploy your application for inner loop development.
+2. Deploy your application for inner loop development.
 
 - Clone your application repository. For this example, we will use the Open Liberty application sack intro located [here](https://github.com/OpenLiberty/application-stack-intro)
 
@@ -146,7 +148,7 @@ odo create customizationSample --devfile /path/or/url/to/your/custom/application
 odo push 
 ```
 
-9. Validate that the application was deployed successfully. 
+3. Validate that the application was deployed successfully. 
 
 ```
 oc get route -l app.kubernetes.io/instance=customizationsample
