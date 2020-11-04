@@ -99,10 +99,11 @@ git add .
 git commit -m 'Customized OL Stack using Java 14 with OpenJ9 and OpenLiberty 20.0.0.9'
 git push
 ```
+A customized Open Liberty application stack sample branch can be found [here](https://github.com/mezarin/application-stack/tree/customizedStack).
 
 ### Deploy Your Application
 
-A customized Open Liberty application stack sample branch can be found [here](https://github.com/mezarin/application-stack/tree/customizedStack).
+The following steps show how to deploy your application using the Open Liberty application stack that you just customized.
 
 1. Login to your Kubernetes cluster.
 
