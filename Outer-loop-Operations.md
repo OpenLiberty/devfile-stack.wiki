@@ -1,20 +1,14 @@
-Outer-loop deployments are performed using a Dockerfile and deployment manifest defined in the project devfile like this:
+The stack provides a set of [opinionated outerloop artifacts](https://github.com/OpenLiberty/application-stack/tree/master/outer-loop) that can be used to build and deploy your application. These can also be customized to perform any deployment operations required. Check out [this guide](https://github.com/OpenLiberty/application-stack/wiki/Deploy-an-Application-with-Metrics-Monitoring) for how to use custom outer-loop artifacts for deploying your app with a service monitor. 
 
-```yaml
-alpha.build-dockerfile: "https://raw.githubusercontent.com/OpenLiberty/application-stack/master/outer-loop/0.2/Dockerfile"
-alpha.deployment-manifest: "https://raw.githubusercontent.com/OpenLiberty/application-stack/master/outer-loop/0.2/app-deploy.yaml"
-```
+Basic outerloop workflow:
 
-Default artifacts are provided in the stack's devfile, but can be customized to perform any deployment operations required. Check out [this guide](https://github.com/OpenLiberty/application-stack/wiki/Deploy-an-Application-with-Metrics-Monitoring) for how to use custom outer-loop artifacts for deploying your app with a service monitor. 
+1. Download the default outerloop artifacts.
 
-### ODO Deploy
+1. Build your application image using the default Dockerfile
 
-> NOTE!!! This is currently included in PR https://github.com/openshift/odo/pull/3478. To use this support, the remote PR branch must be built locally.
+1. Push your image to a remote repository
 
-To deploy your application using odo, issue the following command from your project root directory:
+1. Edit the default app-deploy.yaml to point to your remote image
 
-```shell
-odo deploy
-```
-
+1. Use `kubectl` to apply your deployment to your cluster
 
