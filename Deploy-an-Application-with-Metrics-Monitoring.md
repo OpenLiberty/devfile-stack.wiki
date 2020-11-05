@@ -1,32 +1,19 @@
-When deploying an Open Liberty stack application to a cluster, a production ready image is built and deployed with the stack's default outerloop Dockerfile and app-deploy.yaml. Custom deployments can be done by simply changing the location of these files in the project's devfile.yaml:
-
-```yaml
-alpha.build-dockerfile: "https://raw.githubusercontent.com/OpenLiberty/application-stack/master/outer-loop/0.2/Dockerfile"
-alpha.deployment-manifest: "https://raw.githubusercontent.com/OpenLiberty/application-stack/master/outer-loop/0.2/app-deploy.yaml"
-``` 
-
 This tutorial will show how you can customize your outerloop with a service monitor deployment for metrics monitoring by Prometheus using a sample Dockerfile and deployment manifest [here](https://github.com/awisniew90/sample-ol-stack-monitoring).
 
-1. Log in to your cluster
+1. Log in to your cluster.
 
-1. Clone the application-stack intro project
+1. Clone the application-stack intro project .
 
     ```shell
     git clone https://github.com/OpenLiberty/application-stack-intro.git
     cd application-stack-intro
     ```
 
-1. Initialize the project with the Open Liberty stack
+1. Download the custom outerloop Dockerfile and app-deploy.yaml.
 
     ```shell
-    odo create java-openliberty my-component
-    ```
-
-1. Edit the devfile.yaml and change the location of the outerloop Dockerfile and app-deploy.yaml to the custom files
-
-    ```yaml
-    alpha.build-dockerfile: "https://raw.githubusercontent.com/awisniew90/sample-ol-stack-monitoring/main/Dockerfile"
-    alpha.deployment-manifest: "https://raw.githubusercontent.com/awisniew90/sample-ol-stack-monitoring/main/app-deploy.yaml"
+    curl -sL https://raw.githubusercontent.com/awisniew90/sample-ol-stack-monitoring/main/Dockerfile --output Dockerfile
+    curl -sL https://raw.githubusercontent.com/awisniew90/sample-ol-stack-monitoring/main/app-deploy.yaml --output app-deploy.yaml
     ``` 
 
     * The custom Dockerfile adds a quick-start-security.xml file that uses env variables for username and password
@@ -57,13 +44,31 @@ This tutorial will show how you can customize your outerloop with a service moni
 
     > Note: The Prometheus operator may need to be configured to watch multiple namespaces including the target namespace for your app deployment.
 
-1. Deploy the application
+1. Build the application image using the custom Dockerfile that is now in the current directory. 
 
     ```shell
-    odo deploy
+    docker build -t <docker-id>/application-stack-intro:1.0
+    ```
+    
+    > Note: This example tags the image so it can be pushed to a personal Docker repository. Replace `<docker-id>` with your Docker username.
+
+1. Push the image to an image repository
+
+    ```shell
+    docker push <docker-id>/application-stack-intro:1.0
     ```
 
-> Note!!! The `odo deploy` command is currently included in PR https://github.com/openshift/odo/pull/3478. To use this support, the remote PR > branch must be built locally. 
+1. Open `app-deploy.yaml` and replace `<CONTAINER_IMAGE>` with the newly created image in Dockerhub.
+
+    ```yaml
+    applicationImage: docker.io/<docker-id>/application-stack-intro:1.0
+    ```
+
+1. Apply the changes using `kubectl`
+
+    ```shell
+    kubectl apply -f app-deploy.yaml
+    ```
 
 The Prometheus targets should now show the metrics endpoint of your deployment.  
 
