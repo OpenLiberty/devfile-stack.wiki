@@ -122,7 +122,9 @@ git clone https://github.com/OpenLiberty/application-stack-intro.git
 cd application-stack-intro
 ```
 
-- Consider whether or not to update or replacing your pom.xml's `<maven.compiler.target>` and `<maven.compiler.source>` entries. For the purpose of this documentation, we used java 14 and the application's pom.xml defines a maven-compiler-plugin version greater than 3.6; therefore, we replace the maven compiler target and source entries with:
+- Consider whether or not to update or replace your pom.xml's `<maven.compiler.target>` and `<maven.compiler.source>` entries.
+ 
+For the purpose of this documentation, we used java 14 and the application's pom.xml defines a maven-compiler-plugin version greater than 3.6; therefore, we can replace the maven compiler target and source entries with:
 
 ```
 <maven.compiler.release>14</maven.compiler.release>
