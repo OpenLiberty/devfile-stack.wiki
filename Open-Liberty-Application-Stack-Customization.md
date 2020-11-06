@@ -122,13 +122,10 @@ git clone https://github.com/OpenLiberty/application-stack-intro.git
 cd application-stack-intro
 ```
 
-- You may consider updating your pom.xml's maven compiler target/source entries to match the java level you chose to use. 
-
-Since java 14 is used for this example. The update looks as follows:
+- Consider whether or not to update or replacing your pom.xml's `<maven.compiler.target>` and `<maven.compiler.source>` entries. For the purpose of this documentation, we used java 14 and the application's pom.xml defines a maven-compiler-plugin version greater than 3.6; therefore, we replace the maven compiler target and source entries with:
 
 ```
-<maven.compiler.target>14</maven.compiler.target>
-<maven.compiler.source>14</maven.compiler.source>
+<maven.compiler.release>14</maven.compiler.release>
 ```
 
 - Remove the existing devfile manifest. It will be replaced with the custom devfile when the new component is created next.
