@@ -42,8 +42,7 @@
     * ports (if used) 
     * Java compiler configuration
 3. If you are planning on using the Cloud Pak for Applications pipelines, you also need to remove **.appsody-config.yaml**. 
-4. Don't use absolute paths in pom.xml, server config (server.xml):
-In appsody, there was a consistent absolute path for the project home: `/project/user-app` which could be used in both `appsody run` and also in `appsody build` (pipeline build/deploy).   With odo/devfiles, the development container (used in `odo push`) uses the project root: `/projects`, by default, and does not typically match the absolute path of the stack build.   Since this is a Maven project, it is best to not rely on an absolute path anyway, and you are required to change to use relative paths.
+4. The absolute path of the project root has changed from the `/project/user-app` absolute path used in appsody for the project home. In appsody, this was used consistently across both  `appsody run` and the pipeline build/deploy in `appsody build`.   With odo/devfiles, the development container (used in `odo push`) uses the project root: `/projects`, by default, and does not typically match the absolute path of the stack build. This can be a concern if you are using Maven plugins, for example, to copy dependencies in place to the Open Liberty installation during inner loop runs or within the outer loop Docker build. To adjust for this and maintain flexibility within your project, you should use variables incorporating the path of the project root path.  E.g. `${project.build.directory}` in pom.xml and `${server.config.dir}` in server.xml.
 
 ### Example migration from appsody
 
