@@ -13,6 +13,18 @@
 
 # PRODUCING ARTIFACTS
 
+1. make source changes,
+2. git commit "Source for tag: <name tags>"
+3. build.sh
+4. cp outer loop artifacts  to  minor version paths, e.g.
+    * cp  outer-loop/latest/Dockerfile  outer-loop/0.3/Dockerfile
+5. git commit 
+6. git tag xxxxx
+7. (For devfile changes, make PR to Devfile registry)
+
+
+# MORE DETAILS ON UPDATING ARTIFACTS
+
 ## Update starter
 1. put tag in pom.xml 
 2. commit
@@ -21,13 +33,14 @@
 ## Update devfile
 1. Increment version in devfile
 2. Send PR to https://github.com/odo-devfiles/registry/
-3. At this point it can be used unofficially as:
+3. At this point it can be used unofficially as (e.g.)
     > odo registry update DefaultDevfileRegistry https://github.com/scottkurz/registry
 4. Tag repo with devfile number 
 
 _If this ends up being too loose, we could modify this so that we only check in x.y.z-rc1 into our own repo, and then have the PR to the official odo registry use x.y.z_
 
-### TEST
+### REGRESSION TEST
+
 1.  Test simple-jaxrs with no devfile
 * With hot tests
 * with debug, then odo test
@@ -38,7 +51,7 @@ _If this ends up being too loose, we could modify this so that we only check in 
 3. Commit devfile referencing next tag
 4. build image with latest,  major.minor, major.minor.micro
 
-### TEST
+### REGRESSION TEST
 1.  Test simple-jaxrs with no devfile
 2.  Test simple-jaxrs with specific version of devfile (but newer image)
 
