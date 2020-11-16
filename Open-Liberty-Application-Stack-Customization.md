@@ -39,22 +39,22 @@ Before you run the customization script, review the script's default values as i
 
 ```
 BASE_OS_IMAGE=<UBI base image> \
-OL_DRIVER_VERSION=<Open Liberty driver version> \
+OL_RUNTIME_VERSION=<Open Liberty runtime version> \
 OL_UBI_IMAGE=<Open Liberty UBI image matching the OpenLiberty driver and java versions you chose> \
-OL_APP_STACK_IMAGE=<Base java Open Liberty stack image name to be used when building the base stack> \
+STACK_IMAGE=<Base java Open Liberty stack image name to be used when building the base stack> \
 DEVFILE_DOCKERFILE_LOC=<The remote URL path to outer-loop/Dockerfile> \
 ./build.sh
 ```
 
 **Where:**
 
-OL_DRIVER_VERSION= The custom open liberty version you intend to use.
+OL_RUNTIME_VERSION= The custom open liberty version you intend to use.
 
 BASE_OS_IMAGE: The custom adoptopenjdk **UBI** image you intend to use as base to build your custom Open Liberty application stack image. Adoptopenjdk **UBI** images can be found [here](https://hub.docker.com/u/adoptopenjdk).
 
 OL_UBI_IMAGE: The custom **UBI** Open Liberty image matching your choice of Open Liberty driver and Java versions. This image is used for outer loop application deployment. Open Liberty images can be found [here](https://hub.docker.com/r/openliberty/open-liberty).
 
-OL_APP_STACK_IMAGE: The custom Open Liberty base image name you will be creating next. This image is used for outer loop application deployment.
+STACK_IMAGE: The custom Open Liberty base image name you will be creating next. This image is used for outer loop application deployment.
 
 DEVFILE_DOCKERFILE_LOC: The remote URL path where outer-loop/Dockerfile will be persisted. This location is used for outer loop application deployment within devfile.yaml. 
 
@@ -62,9 +62,9 @@ DEVFILE_DOCKERFILE_LOC: The remote URL path where outer-loop/Dockerfile will be 
 
 ```
 BASE_OS_IMAGE=adoptopenjdk/openjdk14-openj9:ubi \
-OL_DRIVER_VERSION=20.0.0.9 \
+OL_RUNTIME_VERSION=20.0.0.9 \
 OL_UBI_IMAGE=openliberty/open-liberty:20.0.0.9-kernel-java14-openj9-ubi \
-OL_APP_STACK_IMAGE=myrepo/image:tag \
+STACK_IMAGE=myrepo/image:tag \
 DEVFILE_DOCKERFILE_LOC=https://<path to your custom application-stack outter-loop/Dockerfile> \
 ./build.sh
 ```
@@ -79,7 +79,7 @@ docker build -t myrepo/image:tag .
 ```
 
 **Where:**
-`myrepo/image:tag` is the java Open Liberty stack image name (OL_APP_STACK_IMAGE) you chose during artifact customization.
+`myrepo/image:tag` is the java Open Liberty stack image name (STACK_IMAGE) you chose during artifact customization.
 
 
 5. Push your custom OpenLiberty to an accessible repository.
