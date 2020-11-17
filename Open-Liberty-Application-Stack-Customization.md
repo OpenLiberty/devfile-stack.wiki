@@ -35,14 +35,36 @@ Pushing the branch now allows you get the remote URL path to outer-loop/Dockerfi
 
 3. Customize the Open Liberty application stack base image.
 
-Before you run the customization script, review the script's default values as it may already contain your target values. Next, run the build.sh script with your customization options. You can choose to pass the customization arguments to build.sh or if you want to persist your customization options you can set the default values in build.sh itself. For the purpose of this example, customization arguments are used.
+Before you run the customization script, review the script's default values as it may already contain your target values. Next, run the build.sh script with your customization options. You can choose to pass the customization arguments to build.sh or if you want to persist your customization options you can set the default values in build.sh itself.
+
+**Examples:**
+
+- Using customization arguments:
 
 ```
-BASE_OS_IMAGE=<UBI base image> \
-OL_RUNTIME_VERSION=<Open Liberty runtime version> \
-OL_UBI_IMAGE=<Open Liberty UBI image matching the OpenLiberty driver and java versions you chose> \
-STACK_IMAGE=<Base java Open Liberty stack image name to be used when building the base stack> \
-DEVFILE_DOCKERFILE_LOC=<The remote URL path to outer-loop/Dockerfile> \
+BASE_OS_IMAGE=adoptopenjdk/openjdk14-openj9:ubi \
+OL_RUNTIME_VERSION=20.0.0.9 \
+OL_UBI_IMAGE=openliberty/open-liberty:20.0.0.9-kernel-java14-openj9-ubi \
+STACK_IMAGE=myrepo/image:tag \
+DEVFILE_DOCKERFILE_LOC=https://<path to your custom application-stack application-stack/customizedStack/outer-loop/latest/Dockerfile> \
+./build.sh
+```
+
+- Updating default values in build.sh:
+
+```
+vi build.sh
+```
+```
+...
+BASE_OS_IMAGE="${BASE_OS_IMAGE:-adoptopenjdk/openjdk14-openj9:ubi}"
+OL_RUNTIME_VERSION="${OL_RUNTIME_VERSION:-20.0.0.9}"
+OL_UBI_IMAGE="${OL_UBI_IMAGE:-openliberty/open-liberty:20.0.0.9-kernel-java14-openj9-ubi}"
+STACK_IMAGE="${STACK_IMAGE:-myrepo/image:tag}"
+DEVFILE_DOCKERFILE_LOC="${DEVFILE_DOCKERFILE_LOC:-https://<path to your custom application-stack application-stack/customizedStack/outer-loop/latest/Dockerfile>}"
+...
+```
+```
 ./build.sh
 ```
 
@@ -56,18 +78,8 @@ OL_UBI_IMAGE: The custom **UBI** Open Liberty image matching your choice of Open
 
 STACK_IMAGE: The custom Open Liberty base image name you will be creating next. This image is used for outer loop application deployment.
 
-DEVFILE_DOCKERFILE_LOC: The remote URL path where outer-loop/Dockerfile will be persisted. This location is used for outer loop application deployment within devfile.yaml. 
-
-**Example:**
-
-```
-BASE_OS_IMAGE=adoptopenjdk/openjdk14-openj9:ubi \
-OL_RUNTIME_VERSION=20.0.0.9 \
-OL_UBI_IMAGE=openliberty/open-liberty:20.0.0.9-kernel-java14-openj9-ubi \
-STACK_IMAGE=myrepo/image:tag \
-DEVFILE_DOCKERFILE_LOC=https://<path to your custom application-stack outter-loop/Dockerfile> \
-./build.sh
-```
+DEVFILE_DOCKERFILE_LOC: The remote URL path where outer-loop Dockerfile will be persisted. This location is used for outer loop application deployment within devfile.yaml. 
+  
 
 4. Build your customized Open Liberty application stack base image.
 
@@ -82,7 +94,7 @@ docker build -t myrepo/image:tag .
 `myrepo/image:tag` is the java Open Liberty stack image name (STACK_IMAGE) you chose during artifact customization.
 
 
-5. Push your custom OpenLiberty to an accessible repository.
+5. Push your custom OpenLiberty application stack image to an accessible repository.
 
 ```
 docker push myrepo/image:tag
