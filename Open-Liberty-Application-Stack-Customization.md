@@ -30,7 +30,7 @@ git checkout -b customizedStack
 git push
 ```
 
-Pushing the branch now allows you get the remote URL path to outer-loop/Dockerfile file needed in the next step for outer loop deployments.
+Pushing the branch now allows you get the remote URL path to outer-loop Dockerfile file needed in the next step for outer loop deployments.
 
 
 3. Customize the Open Liberty application stack base image.
