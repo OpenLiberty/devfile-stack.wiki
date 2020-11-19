@@ -1,3 +1,8 @@
+# INTRA-STACK REFERENCES 
+* Devfile  -> Stack Image A1.B1
+* Devfile  -> Outer Loop A2.B2
+* Outer Loop ->  Stack Image A3.B3
+
 # CONSUMING ARTIFACTS
 
 ## 4Q20 version tags
