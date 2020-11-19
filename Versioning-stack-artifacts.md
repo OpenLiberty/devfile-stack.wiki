@@ -3,7 +3,7 @@
 2. Devfile  -> Outer Loop A2.B2       _(devfile OL should match outer loop OL version)_
 3. Outer Loop ->  Stack Image A3.B3    _(No identified cases were OL version should matter)_
 
-
+In the future, there should be a preferred Open Liberty version that is cached in a given version of the stack image, but the version should be customizable and parameterizable on the outer loop build).
 
 # CONSUMING ARTIFACTS
 
