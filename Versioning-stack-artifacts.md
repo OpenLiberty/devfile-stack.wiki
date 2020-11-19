@@ -1,7 +1,9 @@
 # INTRA-STACK REFERENCES 
-* Devfile  -> Stack Image A1.B1
-* Devfile  -> Outer Loop A2.B2
-* Outer Loop ->  Stack Image A3.B3
+1. Devfile  -> Stack Image A1.B1      (devfile OL version takes precedence over stack image OL, but lose out on caching)
+2. Devfile  -> Outer Loop A2.B2       (devfile OL should match outer loop OL version)
+* Outer Loop ->  Stack Image A3.B3    (No identified cases were OL version should matter) 
+
+
 
 # CONSUMING ARTIFACTS
 
