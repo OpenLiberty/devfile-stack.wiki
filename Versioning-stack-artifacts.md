@@ -20,14 +20,12 @@ In the future, there should be a preferred Open Liberty version that is cached i
 
 # PRODUCING ARTIFACTS
 
-1. make source changes,
-2. git commit "Source for tag: <name tags>"
+1. Commit source changes (obviously), push
+2. git tag xxxxx  (for any/all of devfile-x.y.z, image-x.y.z, outer-loop-x.y.z. which apply)
 3. build.sh
-4. cp outer loop artifacts  to  minor version paths, e.g.
-    * cp  outer-loop/latest/Dockerfile  outer-loop/0.3/Dockerfile
-5. git commit 
-6. git tag xxxxx
-7. (For devfile changes, make PR to Devfile registry)
+4. Create GitHub releases  (for any/all of image-x.y.z, outer-loop-x.y.z. which apply)
+5. (IBM team only) - For stack image build, use GHE build-java-openliberty-stack-image repo
+5. For Devfile change, PR to https://github.com/odo-devfiles/registry/
 
 
 # MORE DETAILS ON UPDATING ARTIFACTS
