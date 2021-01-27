@@ -144,7 +144,7 @@ oc login https://<your_cluster_hostname> -u <username> -p <password>
 
 2. Deploy your application for inner loop development.
 
-- Clone your application repository. For this example, we will use the Open Liberty application sack intro located [here](https://github.com/OpenLiberty/application-stack-intro)
+- Clone your application repository. For this example, we will use the Open Liberty application stack intro located [here](https://github.com/OpenLiberty/application-stack-intro)
 
 ```
 git clone https://github.com/OpenLiberty/application-stack-intro.git
