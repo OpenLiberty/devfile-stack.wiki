@@ -23,11 +23,13 @@ In the future, there should be a preferred Open Liberty version that is cached i
 
 1. Commit source changes (obviously), push
 2. Submit PR, merge PR
-2. `git tag xxxxx`  (for any/all of devfile-x.y.z, stackimage-x.y.z, outer-loop-x.y.z. which apply)   Then push tag.
-3. Run build.sh (and use the locally-generated outputs as the input for creating the releases).
-4. Create GitHub releases  (for any/all of stackimage-x.y.z, outer-loop-x.y.z. which apply)
-5. (IBM team only) - For stack image build, use GHE build-java-openliberty-stack-image repo
-5. For Devfile change, PR to https://github.com/odo-devfiles/registry/
+3. `git tag xxxxx`  (for any/all of devfile-x.y.z, stackimage-x.y.z, outer-loop-x.y.z. which apply) Then push tag. For example:
+- git tag devfile-x.x.x
+- git push origin --tags
+4. Run build.sh (and use the locally-generated outputs as the input for creating the releases).
+5. Create GitHub releases  (for any/all of stackimage-x.y.z, outer-loop-x.y.z. which apply)
+6. (IBM team only) - For stack image build, use GHE build-java-openliberty-stack-image repo
+7. For Devfile change, PR to https://github.com/odo-devfiles/registry/
 
 
 # MORE DETAILS ON UPDATING ARTIFACTS
