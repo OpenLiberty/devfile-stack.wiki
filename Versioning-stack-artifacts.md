@@ -24,12 +24,22 @@ In the future, there should be a preferred Open Liberty version that is cached i
 1. Commit source changes (obviously), push
 2. Submit PR, merge PR
 3. `git tag xxxxx`  (for any/all of devfile-x.y.z, stackimage-x.y.z, outer-loop-x.y.z. which apply) Then push tag. For example:
+
     ```
+    (from main branch)
     git tag devfile-x.x.x
     git push origin --tags
     ```
 4. Run build.sh (and use the locally-generated outputs as the input for creating the releases).
 5. Create GitHub releases  (for any/all of stackimage-x.y.z, outer-loop-x.y.z. which apply)
+    - Go to https://github.com/OpenLiberty/application-stack/releases 
+    - Click "Draft new release"
+    - For "Tag version" find the appropriate tag that you created before
+    - Name the release the same as the tag name
+    - Say what changed in the description
+    - Attach appropriate files from your local "generated" directory (source zips will be automatically added once release is published)
+    - Click "Publish release"
+
 6. (IBM team only) - For stack image build, use GHE build-java-openliberty-stack-image repo
 7. For Devfile change, PR to https://github.com/odo-devfiles/registry/
 
