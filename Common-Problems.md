@@ -1,4 +1,4 @@
-### COMPILATOIN ERROR - Java 5 not supported
+### COMPILATION ERROR - Java 5 not supported
 
 #### SYMPTOM
 ```txt
@@ -31,3 +31,10 @@ INFO] -----------------------------------------------------
 ```
 #### EXPLANATION
 The stack container uses Java 11, which doesn't support targeting Java 5 with the compiler, as the default version of maven-compiler-plugin uses.  You either need to explicitly target a newer level, (in which case you can continue using the default version of the maven-compiler-plugin, or use a newer version of maven-compiler-plugin, which targets a newer level, by default.
+
+### DEV MODE NOT PICKING UP CHANGES EDITING FILES IN VIM
+
+Try adding this to `.vimrc`:
+```
+set backupcopy=yes
+```
