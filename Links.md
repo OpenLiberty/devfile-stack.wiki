@@ -17,3 +17,6 @@
 * `odo link` broken:  https://github.com/openshift/odo/issues/3973
 * sparseCheckout broken:  https://github.com/openshift/odo/issues/3933
 * deploy:  https://github.com/openshift/odo/pull/3478/files
+
+### OTHER
+* Maven with HTTPS:   https://kabanero.io/guides/nexus-repository-integration-with-appsody/#creating-an-application-stack-that-pulls-from-a-npm-proxy
