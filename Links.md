@@ -1,3 +1,15 @@
+## OUR REPOS
+* https://github.com/OpenLiberty/application-stack
+* https://github.com/OpenLiberty/application-stack-intro
+  * When updating 'main', remember the CP4A KCtr points to the 'kctr' branch..we may or may want to merge a given change there too
+* https://github.com/OpenLiberty/application-stack-samples
+* https://github.com/OpenLiberty/application-stack-starters
+
+### RELATED REPOS
+* https://github.com/openshift/odo
+* https://github.com/odo-devfiles/registry/
+  * Main Devfile registry we contribute to Travis test has OL-specific path
+
 ### FURTHER READING
 * For a lot more detail on the odo commands, check out:  http://odo.dev
 
