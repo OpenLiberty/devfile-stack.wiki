@@ -3,7 +3,7 @@
 * [Using the default starter](https://github.com/OpenLiberty/application-stack/wiki/Using-the-Default-Starter)
 * [Using the stack intro app](https://github.com/OpenLiberty/application-stack/wiki/Using-the-Stack-Intro-Application)
 * [Migrating existing maven apps](https://github.com/OpenLiberty/application-stack/wiki/Migrating-Existing-Maven-Apps-To-Stack)
-* [Getting started with a minikube cluster](https://odo.dev/docs/deploying-a-devfile-using-odo/#deploying-an-open-liberty-application-to-an-openshift--kubernetes-cluster)
+* [Getting started with a minikube cluster](https://odo.dev/docs/deploying-a-devfile-using-odo/#deploying-an-open-liberty-application-to-an-openshift--kubernetes-cluster) (you might want to scroll through the beginning portion of the page for background also).
 
 ## Inner-loop
 
