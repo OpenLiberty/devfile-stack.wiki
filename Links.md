@@ -4,7 +4,8 @@
   * When updating 'main', remember the CP4A KCtr points to the 'kctr' branch..we may or may want to merge a given change there too
 * https://github.com/OpenLiberty/application-stack-samples
 * https://github.com/OpenLiberty/application-stack-starters
-* https://github.com/mezarin/application-stack-gradle  (Haven't gotten around to requesting another repo just yet) 
+* https://github.com/OpenLiberty/application-stack-gradle  (Haven't gotten around to requesting another repo just yet) 
+* https://github.com/mezarin/application-stack-devfile-samples  (EAR-based packaging examples)
 
 ### RELATED REPOS
 * https://github.com/openshift/odo
