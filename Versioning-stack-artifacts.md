@@ -1,4 +1,4 @@
-# INTRA-STACK REFERENCES 
+# WHAT NUMBERS TO BUMP THE VERSIONS TO?  INTRA-STACK REFERENCES 
 1. Devfile  -> Stack Image A1.B1   Docker image/tag   _(devfile OL version takes precedence over stack image OL, but lose out on caching)_
 2. Devfile  -> Outer Loop A2.B2  - GitHub  Release HTTPS URL     _(devfile OL should match outer loop OL version)_
 3. Outer Loop ->  Stack Image A3.B3  Docker image/tag  _(No identified cases were OL version should matter)_
