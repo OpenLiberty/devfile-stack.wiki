@@ -31,7 +31,7 @@ In the future, there should be a preferred Open Liberty version that is cached i
     git push origin --tags
     ```
 4. Run build.sh (and use the locally-generated outputs as the input for creating the releases).
-5. Create GitHub releases  (for any/all of stackimage-x.y.z, outer-loop-x.y.z. which apply)
+5. Create GitHub releases for each of the devfile-x.y.z and/or the outer-loop-x.y.z, whichever apply.   (Both are referenced by the CP4Apps pipeline, though the stackimage is not, it's only referenced via the image built from it, so the tag is sufficient for the stack image).
     - Go to https://github.com/OpenLiberty/application-stack/releases 
     - Click "Draft new release"
     - For "Tag version" find the appropriate tag that you created before
