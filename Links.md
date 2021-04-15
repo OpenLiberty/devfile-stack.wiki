@@ -16,6 +16,7 @@
 
 ### FURTHER READING
 * For a lot more detail on the odo commands, check out:  http://odo.dev
+* [CP4A KCtr](https://www.ibm.com/docs/en/cloud-paks/cp-applications/4.3?topic=do-developing-open-liberty-stack)
 
 ### DESIGN
 * [odo contributors meetings](https://docs.google.com/document/d/127JAIs5NJze9W5yVOpULgnD-2HXuGZu1x6_LXGd8keY)
