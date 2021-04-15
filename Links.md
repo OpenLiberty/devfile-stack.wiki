@@ -1,7 +1,9 @@
 ## OUR REPOS
 * https://github.com/OpenLiberty/application-stack
 * https://github.com/OpenLiberty/application-stack-intro
-  * When updating 'main', remember the CP4A KCtr points to the 'kctr' branch..we may or may want to merge a given change there too
+  * Two special branches to consider when updating 'main' (we may or may want to merge a given change in each of these too)
+    1. Remember the CP4A [KCtr](https://www.ibm.com/docs/en/cloud-paks/cp-applications/4.3?topic=do-developing-open-liberty-stack) points to the 'kctr' branch
+    2. The [Open Liberty blog post](https://openliberty.io/blog/2021/04/14/open-liberty-devfile-stack-minikube.html) points to the 'blog-demo' branch (probably the other article: Hey Adam.. https://openliberty.io/blog/2021/01/20/open-liberty-devfile-stack.html) should too.
 * https://github.com/OpenLiberty/application-stack-samples
 * https://github.com/OpenLiberty/application-stack-starters
 * https://github.com/OpenLiberty/application-stack-gradle  (Haven't gotten around to requesting another repo just yet) 
