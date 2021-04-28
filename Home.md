@@ -9,6 +9,7 @@
 
 * [Inner-loop operations](https://github.com/OpenLiberty/application-stack/wiki/Inner-loop-Operations)
 * [Creating a secure route for inner-loop development](https://github.com/OpenLiberty/application-stack/wiki/Creating-a-Secure-URL-for-Innerloop-Development)
+* [Debugging](https://github.com/OpenLiberty/application-stack/wiki/Debugging-a-stack-application)
 
 ## Outer-loop
 
