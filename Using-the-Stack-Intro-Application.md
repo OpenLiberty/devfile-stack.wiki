@@ -12,7 +12,7 @@ The application-stack-intro app is a simple but complete JAX-RS sample app. It i
 1. Initialize the project with the java-openliberty stack
 
     ```shell
-    odo create my-component
+    odo create java-openliberty my-component
     ```
 
 1. Push the sample application to OpenShift
