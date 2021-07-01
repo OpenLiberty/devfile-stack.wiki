@@ -161,12 +161,6 @@ For the purpose of this documentation, we used java 14 and the application's pom
 <maven.compiler.release>14</maven.compiler.release>
 ```
 
-- Remove the existing devfile manifest. It will be replaced with the custom devfile when the new component is created next.
-
-```
-rm devfile.yaml
-```
-
 - Create a component using the custom application-stack/devfile.yaml.
 
 ```
