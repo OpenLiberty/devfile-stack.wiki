@@ -1,3 +1,6 @@
+# Update w/ Maven 0.6, Gradle 0.1
+We're going to try versioning the Maven devfile + outer loop in a single release.  Similarly for Gradle.
+
 # WHAT NUMBERS TO BUMP THE VERSIONS TO?  INTRA-STACK REFERENCES 
 1. Devfile  -> Stack Image A1.B1   Docker image/tag   _(devfile OL version takes precedence over stack image OL, but lose out on caching)_
 2. Devfile  -> Outer Loop A2.B2  - GitHub  Release HTTPS URL     _(devfile OL should match outer loop OL version)_
