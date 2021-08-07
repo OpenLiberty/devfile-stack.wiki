@@ -3,28 +3,31 @@ This sample shows how to customize the default Open Liberty Stack to meet your J
 
 ## Procedure
 
-### Build A Custom Open Liberty Application Stack Base Image
+### Building a Custom Open Liberty Application Stack Base Image
 
 1. Clone the Open Liberty Application Stack repository.
 
 ```
 git clone https://github.com/OpenLiberty/application-stack.git
 ```
+
+2. Go into the application-stack directory.
+
 ```
 cd application-stack
 ```
 
-2. Persist your customization.
+3. Persist your customization.
 
-There are different ways to persist your customization. Here we explore the option of persisting the customized Open Liberty application stack in a branch off of your cloned Open Liberty application stack main branch, and the generated artifacts are stored in a git release.
+There are different ways to persist your customization. Here, we explore the option of persisting the customized Open Liberty application stack in a branch off of your cloned Open Liberty application stack main branch, and the generated artifacts are stored in a git release.
 
 - Create a branch.
 
 ```
-git checkout -b custom-stack-ol200011-java14
+git checkout -b custom-stack-ol21006-java15
 ```
 
-3. Customize the Open Liberty application stack base image.
+4. Customize the Open Liberty application stack base image.
 
 - Review build.sh.
 
@@ -38,13 +41,18 @@ The following customization variables are provided:
 
 **OL_UBI_IMAGE**: The custom **UBI** Open Liberty image matching your choice of Open Liberty driver and Java versions. This image is used for outer loop application deployment. Open Liberty images can be found [here](https://hub.docker.com/r/openliberty/open-liberty).
 
-**STACK_IMAGE**: The custom Open Liberty base image name you will be creating next. This image is used for outer loop application deployment.
+**STACK_IMAGE-MAVEN**: The custom Open Liberty base maven image name you will be creating next. This image is used for outer loop application deployment.
 
-**DEVFILE_DOCKERFILE_LOC**: The remote URL path where outer-loop Dockerfile will be persisted. This location is used for outer loop application deployment within devfile.yaml.
+**STACK_IMAGE_GRADLE**: The custom Open Liberty base gradle image name you will be creating next. This image is used for outer loop application deployment.
+
+**OUTERLOOP_DOCKERFILE_MAVEN_LOC**: The remote URL path where the maven based outer-loop Dockerfile will be persisted. This location is used for outer loop application deployment within devfile.yaml.
+
+**OUTERLOOP_DOCKERFILE_GRADLE_LOC**: The remote URL path where the gradle based outer-loop Dockerfile will be persisted. This location is used for outer loop application deployment within devfile.yaml.
 
 **Note:**
 
-For the purpose of this example, the outer loop Dockerfile will be persisted into a repository release. Therefore, the value of DEVFILE_DOCKERFILE_LOC will look like this: `https://<your-git-repo-path>/application-stack/releases/download/<your-expected-release-name>/Dockerfile`. Where `<your-expected-release-name>` is the name of the release you will create later on to persist your customization artifacts. Save the name.
+For the purpose of this example, the outer loop Dockerfiles will be persisted into repository releases. Therefore, the value of OUTERLOOP_DOCKERFILE_MAVEN_LOC will look like this: `https://<your-git-repo-path>/application-stack/releases/download/<your-expected-maven-release-name>/Dockerfile`. Where `<your-expected-release-name>`. Similarly, the value of OUTERLOOP_DOCKERFILE_MAVEN_LOC will look like this: `https://<your-git-repo-path>/application-stack/releases/download/<your-expected-gradle-release-name>/Dockerfile`. 
+Where `<your-expected-maven-release-name>` and `<your-expected-gradle-release-name>` are the names of the releases you will create later on to persist your customization artifacts. Save the names.
 
 Save STACK_IMAGE name you chose. It will also be used later on.
 
@@ -57,11 +65,13 @@ You can run build.sh with the target customization values as inputs or you can u
 - Using customization arguments:
 
 ```
-BASE_OS_IMAGE=adoptopenjdk/openjdk14-openj9:ubi \
-OL_RUNTIME_VERSION=20.0.0.11 \
-OL_UBI_IMAGE=openliberty/open-liberty:20.0.0.11-kernel-slim-java14-openj9-ubi \
-STACK_IMAGE=<my-repo>/<image>:<tag> \
-DEVFILE_DOCKERFILE_LOC=https://<your-git-repo-path>/application-stack/releases/download/custom-ol200011-java14/Dockerfile \
+BASE_OS_IMAGE=adoptopenjdk/openjdk15-openj9:ubi \
+OL_RUNTIME_VERSION=21.0.0.6 \
+OL_UBI_IMAGE=openliberty/open-liberty:21.0.0.6-full-java15-openj9-ubi \
+STACK_IMAGE_MAVEN=<my-repo>/<image-maven>:<tag> \
+STACK_IMAGE_GRADLE=<my-repo>/<image-gradle>:<tag> \
+OUTERLOOP_DOCKERFILE_MAVEN_LOC=https://<your-git-repo-path>/application-stack/releases/download/custom-maven-ol21006-java15/Dockerfile \
+OUTERLOOP_DOCKERFILE_GRADLE_LOC=https://<your-git-repo-path>/application-stack/releases/download/custom-gradle-ol21006-java15/Dockerfile \
 ./build.sh
 ```
 
@@ -72,11 +82,13 @@ vi build.sh
 ```
 ```
 ...
-BASE_OS_IMAGE="${BASE_OS_IMAGE:-adoptopenjdk/openjdk14-openj9:ubi}"
-OL_RUNTIME_VERSION="${OL_RUNTIME_VERSION:-20.0.0.11}"
-OL_UBI_IMAGE="${OL_UBI_IMAGE:-openliberty/open-liberty:20.0.0.11-kernel-slim-java14-openj9-ubi}"
-STACK_IMAGE="${STACK_IMAGE:-<my-repo>/<image>:<tag>}"
-DEVFILE_DOCKERFILE_LOC="${DEVFILE_DOCKERFILE_LOC:-https://<your-git-repo-path>/application-stack/releases/download/custom-ol200011-java14/Dockerfile}"
+BASE_OS_IMAGE="${BASE_OS_IMAGE:-adoptopenjdk/openjdk15-openj9:ubi}"
+OL_RUNTIME_VERSION="${OL_RUNTIME_VERSION:-21.0.0.6}"
+OL_UBI_IMAGE="${OL_UBI_IMAGE:-openliberty/open-liberty:21.0.0.6-full-java15-openj9-ubi}"
+STACK_IMAGE_MAVEN="${STACK_IMAGE_MAVEN:-<my-repo>/<image-maven>:<tag>}"
+STACK_IMAGE_GRADLE="${STACK_IMAGE_GRADLE:-<my-repo>/<image-gradle>:<tag>}"
+OUTERLOOP_DOCKERFILE_MAVEN_LOC="${OUTERLOOP_DOCKERFILE_MAVEN_LOC:-https://<your-git-repo-path>/application-stack/releases/download/custom-maven-ol21006-java15/Dockerfile}"
+OUTERLOOP_DOCKERFILE_GRADLE_LOC="${OUTERLOOP_DOCKERFILE_GRADLE_LOC:-https://<your-git-repo-path>/application-stack/releases/download/custom-gradle-ol21006-java15/Dockerfile}"
 ...
 ```
 ```
@@ -85,29 +97,60 @@ DEVFILE_DOCKERFILE_LOC="${DEVFILE_DOCKERFILE_LOC:-https://<your-git-repo-path>/a
 
 The build.sh script will produce a set of artifacts with your target customization values. The artifacts are located in a directory called: **generated**. This directory is an output directory and not part of the application-stack repository content.
 
-4. Build your customized Open Liberty application stack base image.
+5. Consider updating the source and target compatibility entries in the build configuration files for both Maven and Gradle.
 
+Maven:
 ```
-cd stackimage
-```
-```
-cp ../generated/stackimage-Dockerfile Dockerfile
+vi stackimage/priming-app/pom.xml
 ```
 ```
-docker build -t <my-repo>/<image>:<tag> .
-```
+Update:
 
-**Where:**
-`<my-repo>/<image>:<tag>` is the java Open Liberty stack image name you chose and saved during artifact customization (build.sh: STACK_IMAGE).
-
-
-5. Push your custom OpenLiberty application stack image to an accessible repository.
-
-```
-docker push <my-repo>/<image>:<tag>
+<maven.compiler.target>15</maven.compiler.target>
+<maven.compiler.source>15</maven.compiler.source>
 ```
 
-6. Persist your customized Open Liberty application stack.
+Gradle:
+
+```
+vi stackimage/priming-app/build.gradle
+```
+```
+Update:
+
+sourceCompatibility = 15
+targetCompatibility = 15
+```
+
+6. Build your customized Open Liberty application stack base images.
+
+Maven:
+
+```
+docker build -t <value of STACK_IMAGE_MAVEN in build.sh> -f generated/stackimage/maven/Dockerfile stackimage
+```
+
+Gradle:
+
+```
+docker build -t <value of STACK_IMAGE_GRADLE in build.sh> -f generated/stackimage/gradle/Dockerfile stackimage
+```
+
+7. Push your custom OpenLiberty application stack images to an accessible repository.
+
+Maven:
+
+```
+docker push <value of STACK_IMAGE_MAVEN in build.sh>
+```
+
+Gradle:
+
+```
+docker push <value of STACK_IMAGE_GRADLE in build.sh>
+```
+
+8. Persist your customized Open Liberty application stack.
 
 - Add, commit, and push the updates to the branch created for this customization.
   
@@ -115,24 +158,38 @@ Example:
 
 ```
 git add <files>
-git commit -m 'Customized OL Stack using Java 14 with OpenJ9 and OpenLiberty 20.0.0.11'
+git commit -m 'Customized OL Stack using Java 15 with OpenJ9 and OpenLiberty 21.0.0.6'
 git push
 ```
 
-- Create a git release.
+- Create git releases.
 
-For this step use the name you saved previously (`<your-expected-release-name>`). For this example it is: custom-ol200011-java14
-
-- Add the following assets to the release:
-
-`../generated/Dockerfile (i.e. https://<your-git-repo-path>/application-stack/releases/download/custom-ol200011-java14/Dockerfile)`.
-
-`../generated/devfile.yaml (i.e. https://<your-git-repo-path>/application-stack/releases/download/custom-ol200011-java14/devfile.yaml)`.
+For the purpose of this example, we will store the maven and gradle artifacts separately in two different releases.
 
 
-A customized Open Liberty application stack sample branch can be found [here](https://github.com/mezarin/application-stack/tree/custom-stack-ol200011-java14).
+Maven release `custom-maven-ol21006-java15` (`<your-expected-maven-release-name>`):
 
-### Deploy Your Application
+```
+Upload the following assets:
+
+- generated/devfiles/maven/devfile.yaml
+- generated/outer-loop/maven/Dockerfile
+```
+
+Gradle release `custom-gradle-ol21006-java15` (`<your-expected-gradle-release-name>`):
+
+```
+Upload the following assets:
+
+- generated/devfiles/gradle/devfile.yaml
+- generated/outer-loop/gradle/Dockerfile
+```
+
+At this point you are done customizing the stack.
+
+A customized Open Liberty application stack sample branch can be found [here](https://github.com/mezarin/application-stack/tree/custom-stack-ol21006-java15).
+
+### Running an Application Using the Customized Stack
 
 The following steps show how to deploy your application using the Open Liberty application stack that you just customized.
 
@@ -144,48 +201,102 @@ oc login https://<your_cluster_hostname> -u <username> -p <password>
 
 2. Deploy your application for inner loop development.
 
-- Clone your application repository. For this example, we will use the Open Liberty application stack intro located [here](https://github.com/OpenLiberty/application-stack-intro)
+```
+If your application supports both Maven and Gradle, you can validate both by executing the steps below twice. Follow either the Maven or Gradle instructions below for each iteration.
+```
+
+- Clone your application repository.
+
+For this example, we will use the Open Liberty application stack intro located [here](https://github.com/OpenLiberty/application-stack-intro). It supports both Maven and Gradle.
 
 ```
 git clone https://github.com/OpenLiberty/application-stack-intro.git
 ```
+
+- `cd` into the `application-stack-intro` directory
+
 ```
 cd application-stack-intro
 ```
 
-- Consider whether or not to update or replace your pom.xml's `<maven.compiler.target>` and `<maven.compiler.source>` entries.
- 
-For the purpose of this documentation, we used java 14 and the application's pom.xml defines a maven-compiler-plugin version greater than 3.6; therefore, we can replace the maven compiler target and source entries with:
+- Consider updating the source and target compatibility entries in the build configuration file.
+
+Maven:
+```
+vi pom.xml
+```
+```
+Update:
+
+<maven.compiler.target>15</maven.compiler.target>
+<maven.compiler.source>15</maven.compiler.source>
+```
+
+Gradle (build.gradle)
 
 ```
-<maven.compiler.release>14</maven.compiler.release>
+vi build.gradle
+```
+```
+Update:
+
+sourceCompatibility = 15
+targetCompatibility = 15
 ```
 
-- Create a component using the custom application-stack/devfile.yaml.
+- Create the application component. This is done by using the custom application-stack devfile.yaml file that was uploaded to the release that was previously created.
+
+Maven:
 
 ```
-odo create customizationSample --devfile https://<your-git-repo-path>/application-stack/releases/download/custom-ol200011-java14/devfile.yaml
+odo create mavenCustomizationSample --devfile https://<your-git-repo-path>/application-stack/releases/download/custom-maven-ol21006-java15/devfile.yaml
 ```
-
-- Push of the application onto the cluster.
-
 ```
 odo push 
 ```
 
-3. Validate that the application was deployed successfully. 
+Gradle:
 
 ```
-oc get route -l app.kubernetes.io/instance=customizationsample
-
-Sample output:
-
-NAME                      HOST/PORT                                                     PATH   SERVICES              PORT   TERMINATION   WILDCARD
-ep1-customizationsample   ep1-customizationsample-custom.apps.xxxxxxx.yy.zzz.aaa.com   /      customizationsample   9080                 None
-
+odo create gradleCustomizationSample --devfile https://<your-git-repo-path>/application-stack/releases/download/custom-gradle-ol21006-java15/devfile.yaml
+```
+```
+odo push 
 ```
 
-Open a browser using the shown HOST/PORT: `http://ep1-customizationsample-custom.apps.xxxxxxx.yy.zzz.aaa.com/`. 
+3. Validate that the maven and gradle built applications were deployed successfully. 
+
+```
+odo url list
+```
+
+Maven:
+
+```
+Output:
+
+Found the following URLs for component mavencustomizationsample
+NAME     STATE      URL                                                                      PORT     SECURE     KIND
+ep1      Pushed     http://ep1-mavencustomizationsample-test.apps.xxxxxxx.yy.zzz.aaa.com     9080     false      route
+```
+
+Open a browser using the shown HOST/PORT: `http://ep1-mavenCustomizationSample-custom.apps.xxxxxxx.yy.zzz.aaa.com/`. 
 You should see a welcome page with the heading:
 
 `Welcome to your Open Liberty Microservice built with Odo`
+
+Gradle:
+
+```
+Output:
+
+Found the following URLs for component gradleCustomizationSample
+NAME     STATE      URL                                                                      PORT     SECURE     KIND
+ep1      Pushed     http://ep1-gradleCustomizationSample-test.apps.xxxxxxx.yy.zzz.aaa.com     9080     false      route
+```
+
+Open a browser using the shown HOST/PORT: `http://ep1-gradleCustomizationSample-custom.apps.xxxxxxx.yy.zzz.aaa.com/`. 
+You should see a welcome page with the heading:
+
+`Welcome to your Open Liberty Microservice built with Odo`
+
