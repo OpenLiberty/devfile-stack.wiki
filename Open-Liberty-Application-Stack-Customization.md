@@ -1,4 +1,4 @@
-This sample shows how to customize the default Open Liberty Stack to meet your Java and/or Open Liberty version requirements.
+This sample shows how to customize the default Open Liberty Stack to meet your Java and/or Open Liberty version requirements. You can follow this same process to customize the default WebSphere Liberty stack by simply using the build-wl.env file rather than the build-ol.env file.
 
 
 ## Procedure
@@ -29,13 +29,23 @@ git checkout -b custom-stack-ol210010-java8
 
 4. Customize the Open Liberty application stack base image.
 
-- Review build.sh.
+- Review build-ol.env. (For the WebSphere Liberty stack, use build-wl.env)
 
 Review the default customization variable values defined in build.sh as they may already match your target values.
 
 The following customization variables are provided:
 
-**LIBERTY_RUNTIME_VERSION**: The custom open liberty version you intend to use.
+**STACK_NAME**: The name of this stack.
+
+**STACK_SHORT_NAME**: The short name for this stack (one word / lowercase).
+
+**LIBERTY_RUNTIME_VERSION**: The custom Open Liberty version you intend to use.
+
+**LIBERTY_RUNTIME_ARTIFACTID**: The custom Open Liberty runtime artifact id you intend to use. See [here](https://github.com/OpenLiberty/ci.maven/blob/main/docs/installation-configuration.md#using-a-maven-artifact).
+
+**LIBERTY_RUNTIME_GROUPID**: The custom Open Liberty runtime group id you intend to use. See [here](https://github.com/OpenLiberty/ci.maven/blob/main/docs/installation-configuration.md#using-a-maven-artifact).
+
+**WLP_INSTALL_PATH**: The path where Liberty is installed in the stack image. This value is also used in the outer loop Dockerfile as the Liberty installation path in the official Liberty images. It is not recommended to change this.
 
 **BASE_OS_IMAGE**: The custom Semeru **UBI** image you intend to use as base to build your custom Open Liberty application stack image. Semeru **UBI** images can be found [here](https://hub.docker.com/u/ibmsemeruruntime).
 
@@ -47,11 +57,13 @@ The following customization variables are provided:
 
 **OUTERLOOP_STACK_IMAGE_GRADLE**: The custom Open Liberty base maven image name. This image will used as the base image for the first stage of your outer loop image build. You can use image with name:tag that contains the `${LIBERTY_VERSION}` entry or not. If you do, the `${LIBERTY_VERSION}` variable is automatically set to the value of `LIBERTY_RUNTIME_VERSION`. Note that this image should be the same as the image set in `STACK_IMAGE_GRADLE` after the resolution of any set variables.
 
-**OUTERLOOP_OL_UBI_IMAGE**: The custom **UBI** Open Liberty image matching your choice of Open Liberty driver and Java versions. This image is used for outer loop application deployment. If you use the ${LIBERTY_VERSION} variable in the tag, that variable is automatically set to the value of `LIBERTY_RUNTIME_VERSION`. Open Liberty images can be found [here](https://hub.docker.com/r/openliberty/open-liberty).
+**OUTERLOOP_LIBERTY_IMAGE**: The custom **UBI** Open Liberty image matching your choice of Open Liberty driver and Java versions. This image is used for outer loop application deployment. If you use the ${LIBERTY_VERSION} variable in the tag, that variable is automatically set to the value of `LIBERTY_RUNTIME_VERSION`. Open Liberty images can be found [here](https://hub.docker.com/r/openliberty/open-liberty).
 
 **OUTERLOOP_DOCKERFILE_MAVEN_LOC**: The remote URL path where the maven based outer-loop Dockerfile will be persisted. This location is used for outer loop application deployment within devfile.yaml.
 
 **OUTERLOOP_DOCKERFILE_GRADLE_LOC**: The remote URL path where the gradle based outer-loop Dockerfile will be persisted. This location is used for outer loop application deployment within devfile.yaml.
+
+**LIBERTY_PLUGIN_VERSION**: The version of the Liberty Maven plugin to use in the stack.
 
 **Note:**
 
@@ -60,31 +72,24 @@ Where `<your-expected-maven-release-name>` and `<your-expected-gradle-release-na
 
 Save STACK_IMAGE name you chose. It will also be used later on.
 
-- Run build.sh.
+- Load variables and run build.sh.
 
-You can run build.sh with the target customization values as inputs or you can update the build.sh script itself if you intend to persist the customization values and run the script with no inputs. For the purpose of this example, we will update the script.
+You can run build.sh with the target customization values as inputs or you can update the build-ol.env file itself if you intend to persist the customization values and run the script with no inputs. For the purpose of this example, we will update the script.
 
 **Examples:**
 
 - Using customization arguments:
 
 ```
-BASE_OS_IMAGE=ibmsemeruruntime/open-8-jdk:ubi-jdk-latest \
+source build-ol.env \
 LIBERTY_RUNTIME_VERSION=21.0.0.10 \
-STACK_IMAGE_MAVEN=<my-repo>/<image-maven>:\{\{liberty-version\}\} \
-STACK_IMAGE_GRADLE=<my-repo>/<image-gradle>:\{\{liberty-version\}\}-gradle \
-OUTERLOOP_STACK_IMAGE_MAVEN=<my-repo>/<image-maven>:\$\{LIBERTY_VERSION\} \
-OUTERLOOP_STACK_IMAGE_GRADLE=<my-repo>/<image-gradle>:\$\{LIBERTY_VERSION\}-gradle \
-OUTERLOOP_OL_UBI_IMAGE=openliberty/open-liberty:\$\{LIBERTY_VERSION\}-full-java8-openj9-ubi \
-OUTERLOOP_DOCKERFILE_MAVEN_LOC=https://<your-git-repo-path>/application-stack/releases/download/custom-maven-ol210010-java8/Dockerfile \
-OUTERLOOP_DOCKERFILE_GRADLE_LOC=https://<your-git-repo-path>/application-stack/releases/download/custom-gradle-ol210010-java8/Dockerfile \
-./build.sh
+. ./build.sh
 ```
 
-- Updating default values in build.sh:
+- Updating default values in build-ol.env:
 
 ```
-vi build.sh
+vi build-ol.env
 ```
 ```
 ...
@@ -94,13 +99,14 @@ STACK_IMAGE_MAVEN="${STACK_IMAGE_MAVEN:-<my-repo>/<image-maven>:\{\{liberty-vers
 STACK_IMAGE_GRADLE="${STACK_IMAGE_GRADLE:-<my-repo>/<image-gradle>:\{\{liberty-version\}\}-gradle}"
 OUTERLOOP_STACK_IMAGE_MAVEN="${OUTERLOOP_STACK_IMAGE_MAVEN:-<my-repo>/<image-maven>:\$\{LIBERTY_VERSION\}}"
 OUTERLOOP_STACK_IMAGE_GRADLE="${OUTERLOOP_STACK_IMAGE_GRADLE:-<my-repo>/<image-gradle>:\$\{LIBERTY_VERSION\}-gradle}"
-OUTERLOOP_OL_UBI_IMAGE="${OUTERLOOP_OL_UBI_IMAGE:-openliberty/open-liberty:\$\{LIBERTY_VERSION\}-full-java8-openj9-ubi}"
+OUTERLOOP_LIBERTY_IMAGE="${OUTERLOOP_OL_UBI_IMAGE:-openliberty/open-liberty:\$\{LIBERTY_VERSION\}-full-java8-openj9-ubi}"
 OUTERLOOP_DOCKERFILE_MAVEN_LOC="${OUTERLOOP_DOCKERFILE_MAVEN_LOC:-https://<your-git-repo-path>/application-stack/releases/download/custom-maven-ol210010-java8/Dockerfile}"
 OUTERLOOP_DOCKERFILE_GRADLE_LOC="${OUTERLOOP_DOCKERFILE_GRADLE_LOC:-https://<your-git-repo-path>/application-stack/releases/download/custom-gradle-ol210010-java8/Dockerfile}"
 ...
 ```
 ```
-./build.sh
+source build-ol.env
+. ./build.sh
 ```
 
 The build.sh script will produce a set of artifacts with your target customization values. The artifacts are located in a directory called: **generated**. This directory is an output directory and not part of the application-stack repository content.
