@@ -12,13 +12,13 @@ In the future, there should be a preferred Open Liberty version that is cached i
 # CONSUMING ARTIFACTS
 
 ## 4Q20 version tags
-* https://github.com/OpenLiberty/application-stack
+* https://github.com/OpenLiberty/devfile-stack
   * stack image: image-0.3.0
   * devfile: devfile-0.3.0
   * Outer loop (Dockerfile, deploy yaml):  outer-loop-0.3.0
-* https://github.com/OpenLiberty/application-stack-starters
+* https://github.com/OpenLiberty/devfile-stack-starters
   * default-0.3.0
-* https://github.com/OpenLiberty/application-stack-intro
+* https://github.com/OpenLiberty/devfile-stack-intro
   * 0.3.0 
 
 
@@ -35,7 +35,7 @@ In the future, there should be a preferred Open Liberty version that is cached i
     ```
 4. Run build.sh (and use the locally-generated outputs as the input for creating the releases).
 5. Create GitHub releases for each of the devfile-x.y.z and/or the outer-loop-x.y.z, whichever apply.   (Both are referenced by the CP4Apps pipeline, though the stackimage is not, it's only referenced via the image built from it, so the tag is sufficient for the stack image).
-    - Go to https://github.com/OpenLiberty/application-stack/releases 
+    - Go to https://github.com/OpenLiberty/devfile-stack/releases 
     - Click "Draft new release"
     - For "Tag version" find the appropriate tag that you created before
     - Name the release the same as the tag name
