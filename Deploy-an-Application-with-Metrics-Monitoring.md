@@ -2,11 +2,11 @@ This tutorial will show how you can customize your outerloop with a service moni
 
 1. Log in to your cluster.
 
-1. Clone the application-stack intro project .
+1. Clone the devfile stack intro project .
 
     ```shell
-    git clone https://github.com/OpenLiberty/application-stack-intro.git
-    cd application-stack-intro
+    git clone https://github.com/OpenLiberty/devfile-stack-intro.git
+    cd devfile-stack-intro
     ```
 
 1. Download the custom outerloop Dockerfile and app-deploy.yaml.
@@ -33,7 +33,7 @@ This tutorial will show how you can customize your outerloop with a service moni
       password: <password>
     ```
 
-1. The deployed Service Monitor will have the label `monitoring=''`. Make sure Prometheus is configured to select this Service Monitor in the target namespace. This can be done by editing the yaml of the prometheus instance and adding:
+1. The deployed Service Monitor will have the label `monitoring=''`. Make sure Prometheus is configured to select this Service Monitor in the target namespace. This can be done by editing the yaml of the Prometheus instance and adding:
 
     ```yaml
     serviceMonitorSelector:
@@ -47,7 +47,7 @@ This tutorial will show how you can customize your outerloop with a service moni
 1. Build the application image using the custom Dockerfile that is now in the current directory. 
 
     ```shell
-    docker build -t <docker-id>/application-stack-intro:1.0
+    docker build -t <docker-id>/devfile-stack-intro:1.0
     ```
     
     > Note: This example tags the image so it can be pushed to a personal Docker repository. Replace `<docker-id>` with your Docker username.
@@ -55,13 +55,13 @@ This tutorial will show how you can customize your outerloop with a service moni
 1. Push the image to an image repository
 
     ```shell
-    docker push <docker-id>/application-stack-intro:1.0
+    docker push <docker-id>/devfile-stack-intro:1.0
     ```
 
 1. Open `app-deploy.yaml` and replace `<CONTAINER_IMAGE>` with the newly created image in Dockerhub.
 
     ```yaml
-    applicationImage: docker.io/<docker-id>/application-stack-intro:1.0
+    applicationImage: docker.io/<docker-id>/devfile-stack-intro:1.0
     ```
 
 1. Apply the changes using `kubectl`
