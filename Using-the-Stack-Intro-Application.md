@@ -1,8 +1,8 @@
-The application-stack-intro app is a simple but complete JAX-RS sample app. It includes a basic REST API, integration tests, and the MicroProfile Config, Health, and Metrics features.
+The devfile-stack-intro app is a simple but complete JAX-RS sample app. It includes a basic REST API, integration tests, and the MicroProfile Config, Health, and Metrics features.
 
 ### Getting Started
 
-1. Clone the application-stack-intro repository
+1. Clone the devfile-stack-intro repository
 
     ```shell
     git clone git@github.com:OpenLiberty/devfile-stack-intro.git
@@ -29,4 +29,4 @@ The application-stack-intro app is a simple but complete JAX-RS sample app. It i
     odo log -f
     ```
 
-For more details on the application-stack-intro application, check out https://github.com/OpenLiberty/devfile-stack-intro
+For more details on the devfile-stack-intro application, check out https://github.com/OpenLiberty/devfile-stack-intro
