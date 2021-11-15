@@ -1,13 +1,13 @@
 ## OUR REPOS
-* https://github.com/OpenLiberty/application-stack
-* https://github.com/OpenLiberty/application-stack-intro
+* https://github.com/OpenLiberty/devfile-stack
+* https://github.com/OpenLiberty/devfile-stack-intro
   * Two special branches to consider when updating 'main' (we may or may want to merge a given change in each of these too)
     1. Remember the CP4A [KCtr](https://www.ibm.com/docs/en/cloud-paks/cp-applications/4.3?topic=do-developing-open-liberty-stack) points to the 'kctr' branch
     2. The [Open Liberty blog post](https://openliberty.io/blog/2021/04/14/open-liberty-devfile-stack-minikube.html) points to the 'blog-demo' branch (probably the other article: Hey Adam.. https://openliberty.io/blog/2021/01/20/open-liberty-devfile-stack.html) should too.
-* https://github.com/OpenLiberty/application-stack-samples
-* https://github.com/OpenLiberty/application-stack-starters
-* https://github.com/OpenLiberty/application-stack-gradle  (Haven't gotten around to requesting another repo just yet) 
-* https://github.com/mezarin/application-stack-devfile-samples  (EAR-based packaging examples)
+* https://github.com/OpenLiberty/devfile-stack-samples
+* https://github.com/OpenLiberty/devfile-stack-starters
+* https://github.com/OpenLiberty/devfile-stack-gradle  (Haven't gotten around to requesting another repo just yet) 
+* https://github.com/mezarin/devfile-stack-devfile-samples  (EAR-based packaging examples)
 
 ### RELATED REPOS
 * https://github.com/openshift/odo
@@ -34,6 +34,3 @@
 * `odo link` broken:  https://github.com/openshift/odo/issues/3973
 * sparseCheckout broken:  https://github.com/openshift/odo/issues/3933
 * deploy:  https://github.com/openshift/odo/pull/3478/files
-
-### OTHER
-* Maven with HTTPS:   https://kabanero.io/guides/nexus-repository-integration-with-appsody/#creating-an-application-stack-that-pulls-from-a-npm-proxy
