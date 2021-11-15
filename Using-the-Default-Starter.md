@@ -1,4 +1,4 @@
-The Open Liberty stack provides a bare-bones starter application. The intent of [this starter](https://github.com/OpenLiberty/application-stack-starters) is to provide a starting point for developing your app with minimal need to change or delete files. For a more complete sample application, check out the [application-stack-intro](https://github.com/OpenLiberty/application-stack/wiki/Using-the-Stack-Intro-Application) project. 
+The Open Liberty stack provides a bare-bones starter application. The intent of [this starter](https://github.com/OpenLiberty/devfile-stack-starters) is to provide a starting point for developing your app with minimal need to change or delete files. For a more complete sample application, check out the [devfile-stack-intro](https://github.com/OpenLiberty/devfile-stack/wiki/Using-the-Stack-Intro-Application) project. 
 
 For a lot more detail on the odo commands, check out:  http://odo.dev
 
@@ -19,7 +19,7 @@ The `mpMetrics` feature enables MicroProfile Metrics support in Open Liberty. Yo
 
 Metrics endpoint: `http://<host>:<port>/metrics`
 
-> Note: This feature requires SSL, configured for you, plus some [extra configuration](https://github.com/OpenLiberty/application-stack/wiki/Creating-a-Secure-URL-for-Innerloop-Development) in order to access the /metrics endpoint from an external client.
+> Note: This feature requires SSL, configured for you, plus some [extra configuration](https://github.com/OpenLiberty/devfile-stack/wiki/Creating-a-Secure-URL-for-Innerloop-Development) in order to access the /metrics endpoint from an external client.
 
 ##### Metrics Password
 
@@ -94,7 +94,7 @@ The default template uses JUnit 5. You may be used to JUnit 4, but here are some
 
     - Readiness endpoint: http://`<odo url>`/health/ready
     - Liveness endpoint: http://`<odo url>>`/health/live
-    - Metrics endpoint: http://`<odo url>`/metrics (To use this endpoint you need some [extra configuration](https://github.com/OpenLiberty/application-stack/wiki/Creating-a-Secure-URL-for-Innerloop-Development) to create a "secure route".  Then login as `admin` user with password obtained as mentioned [here](#Metrics-Password).
+    - Metrics endpoint: http://`<odo url>`/metrics (To use this endpoint you need some [extra configuration](https://github.com/OpenLiberty/devfile-stack/wiki/Creating-a-Secure-URL-for-Innerloop-Development) to create a "secure route".  Then login as `admin` user with password obtained as mentioned [here](#Metrics-Password).
 
 To see source code changes reflected in the running application you can re-issue the `odo push` command after any edit session is complete and saved. Source code changes will be reflected in the running container within a few seconds. Alternatively, you can issue `odo watch` once which will monitor for changes in your local project and automatically push changes to your remote cluster.
 
