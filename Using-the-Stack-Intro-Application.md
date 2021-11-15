@@ -6,6 +6,9 @@ The application-stack-intro app is a simple but complete JAX-RS sample app. It i
 
     ```shell
     git clone git@github.com:OpenLiberty/devfile-stack-intro.git
+    ```
+
+    ```shell
     cd devfile-stack-intro
     ```
 
