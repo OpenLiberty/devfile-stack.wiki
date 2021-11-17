@@ -66,7 +66,7 @@ The default template uses JUnit 5. You may be used to JUnit 4, but here are some
 
 1. Initialize the local folder using the Open Liberty stack.
     ```shell
-    odo create java-openliberty --starter
+    odo create java-openliberty --starter user-app
     ```
 
     This will initialize an Open Liberty project and download the default starter app artifacts.
