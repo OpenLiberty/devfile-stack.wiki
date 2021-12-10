@@ -140,7 +140,7 @@ git commit -m 'Customized OL Stack using Java 11 with OpenJ9 and OpenLiberty 21.
 git push
 ```
 
-That is all. You now have customized stack stored in a git branch and a set of stack images that will speed up your deployments. Let's test the customization next.
+That is all. You now have customized stack, built a set of stack images that will speed up your deployments, and stored the customized artifacts in a git branch. Let's test the customization next.
 
 ### Running an Application Using the Customized Stack
 
